@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#101a24">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Everyday Log">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+  <title>Everyday Log</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <h1>Everyday Log</h1>
+      <p id="net-status" class="session"></p>
+    </header>
+
+    <section class="panel" aria-labelledby="new-entry-title">
+      <h2 id="new-entry-title">New entry</h2>
+      <form id="entry-form" novalidate>
+        <fieldset class="kind">
+          <legend class="visually-hidden">Entry type</legend>
+          <label class="kind-option">
+            <input type="radio" name="kind" value="activity" checked>
+            <span>Activity</span>
+          </label>
+          <label class="kind-option">
+            <input type="radio" name="kind" value="idea">
+            <span>Idea</span>
+          </label>
+        </fieldset>
+
+        <label for="note">What happened or what are you thinking?</label>
+        <textarea id="note" name="note" rows="4" maxlength="5000" required></textarea>
+
+        <label class="check">
+          <input type="checkbox" id="custom-toggle">
+          <span>Use a different date or time</span>
+        </label>
+        <div id="custom-wrap" hidden>
+          <label for="custom-time">Date and time, including seconds</label>
+          <input id="custom-time" type="datetime-local" step="1">
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="save-btn" class="primary">Save entry</button>
+        </div>
+      </form>
+      <p id="form-message" class="message" role="status" hidden></p>
+    </section>
+
+    <section aria-labelledby="timeline-title">
+      <div class="timeline-head">
+        <h2 id="timeline-title">Timeline</h2>
+        <span id="count" class="hint"></span>
+      </div>
+      <div id="timeline"></div>
+      <button type="button" id="more-btn" class="secondary wide" hidden>Show older entries</button>
+    </section>
+
+    <section class="panel backup" aria-labelledby="backup-title">
+      <h2 id="backup-title">Backup</h2>
+      <p class="hint">Your entries are stored only on this device. Save a backup file now and then, so you can restore it if you clear your browser data or change phones.</p>
+      <div class="actions">
+        <button type="button" id="export-btn" class="secondary">Save backup</button>
+        <button type="button" id="import-btn" class="secondary">Restore backup</button>
+        <input type="file" id="import-file" accept="application/json,.json" hidden>
+      </div>
+      <p id="backup-message" class="message" role="status" hidden></p>
+    </section>
+  </main>
+
+  <noscript><p class="noscript">Everyday Log needs JavaScript to run.</p></noscript>
+  <script src="app.js"></script>
+</body>
+</html>
